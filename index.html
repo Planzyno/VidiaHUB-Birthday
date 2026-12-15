@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوت به جشن دو سالگی ویدیاهاب 🎂</title>
+
+  <!-- فونت وزیرمتن از گوگل فونتس برای تایپوگرافی مدرن و خوانای فارسی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E3A8A',
+              700: '#1D4ED8',
+              50: '#EFF6FF',
+            },
+            brandOrange: {
+              500: '#F97316',
+              600: '#EA580C',
+              300: '#FDBA74',
+              50: '#FFF7ED',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --navy-deep: #1E3A8A;
+      --navy-royal: #1D4ED8;
+      --sky-soft: #EFF6FF;
+      --orange-vibrant: #F97316;
+      --orange-deep: #EA580C;
+      --peach-soft: #FFF7ED;
+      --amber-light: #FDBA74;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: radial-gradient(circle at 12% 15%, rgba(249, 115, 22, 0.12) 0%, transparent 40%),
+                  radial-gradient(circle at 88% 85%, rgba(29, 78, 216, 0.13) 0%, transparent 45%),
+                  linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 50%, #FFF7ED 100%);
+      color: #334155;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* بوم تمام‌صفحه برای انیمیشن کاغذرنگی */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* انیمیشن شناور آرام برای المان‌های پس‌زمینه */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 7.5s ease-in-out 1.5s infinite;
+    }
+
+    /* انیمیشن ورود نرم کارت اصلی */
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-reveal {
+      animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* انیمیشن شعله شمع */
+    @keyframes flicker {
+      0%, 100% {
+        transform: scale(1) rotate(-2deg);
+        opacity: 1;
+      }
+      25% {
+        transform: scale(1.06, 0.96) rotate(2deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(0.96, 1.07) rotate(-1deg);
+        opacity: 1;
+      }
+      75% {
+        transform: scale(1.03, 0.98) rotate(1.5deg);
+        opacity: 0.92;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.18); }
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 1.4s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-glow {
+      transform-origin: center;
+      animation: glowPulse 1.8s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    .flame-out .candle-flame,
+    .flame-out .candle-glow {
+      opacity: 0 !important;
+      transform: scale(0.2) !important;
+      animation: none !important;
+    }
+
+    /* انیمیشن دود پس از فوت کردن شمع */
+    @keyframes smokeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(4px) scale(0.6);
+      }
+      25% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-28px) translateX(6px) scale(1.6);
+      }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke-active .smoke-puff-1 {
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+
+    .smoke-active .smoke-puff-2 {
+      animation: smokeRise 1.4s ease-out 0.15s forwards;
+    }
+
+    /* میله‌های اکولایزر دکمه موزیک */
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: currentColor;
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .eq-bar-1 { animation: eqBounce 0.7s ease-in-out infinite; }
+    .is-playing .eq-bar-2 { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+    .is-playing .eq-bar-3 { animation: eqBounce 0.8s ease-in-out 0.3s infinite; }
+
+    /* افکت درخشش ملایم روی دکمه ورود */
+    @keyframes shimmer {
+      0% { transform: translateX(120%); }
+      100% { transform: translateX(-120%); }
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.32) 50%, transparent 75%);
+      transform: translateX(120%);
+      animation: shimmer 3.2s infinite;
+    }
+
+    /* استایل پیام توست (Toast) */
+    .toast-visible {
+      opacity: 1 !important;
+      transform: translate(-50%, 0) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-navy-800">
+
+  <!-- بوم انیمیشن کاغذرنگی -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- المان‌های هندسی ظریف پس‌زمینه -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="animate-float-slow absolute top-10 right-8 w-16 h-16 rounded-full bg-orange-400/10 border border-orange-300/30"></div>
+    <div class="animate-float-delayed absolute bottom-16 left-6 w-24 h-24 rounded-3xl rotate-12 bg-blue-600/10 border border-blue-400/20"></div>
+    <div class="animate-float-slow absolute top-1/2 left-4 w-5 h-5 rounded-full bg-orange-500/20"></div>
+    <div class="animate-float-delayed absolute top-1/3 right-6 w-4 h-4 rounded-md rotate-45 bg-blue-700/20"></div>
+  </div>
+
+  <!-- دکمه شناور کنترل موزیک (گوشه بالا-چپ) -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    aria-label="پخش یا قطع موزیک تولد"
+    class="fixed top-4 left-4 z-50 hidden items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/90 backdrop-blur-md shadow-lg shadow-blue-900/10 border border-blue-100 text-navy-800 hover:bg-navy-50 active:scale-95 transition-all duration-200"
+  >
+    <div id="eq-bars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center text-orange-500">
+      <span class="eq-bar eq-bar-1"></span>
+      <span class="eq-bar eq-bar-2"></span>
+      <span class="eq-bar eq-bar-3"></span>
+    </div>
+    <span id="music-label" class="text-xs font-semibold text-navy-800">موزیک روشن</span>
+  </button>
+
+  <!-- پیام توست (پس از فوت کردن شمع) -->
+  <div
+    id="wish-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-navy-800 text-white text-sm font-medium shadow-xl shadow-blue-950/25 border border-blue-400/30 transition-all duration-400 whitespace-nowrap"
+  >
+    آرزوهاتون برآورده شه! 🧡💙
+  </div>
+
+  <!-- =========================================================
+       بخش ۱: کاور ورودی تعاملی (برای باز کردن دعوت‌نامه و فعال‌سازی صدا)
+       ========================================================= -->
+  <section
+    id="entry-cover"
+    class="fixed inset-0 z-40 flex items-center justify-center p-5 transition-all duration-700 ease-out"
+    style="background: radial-gradient(circle at top right, rgba(249,115,22,0.14), transparent 45%), radial-gradient(circle at bottom left, rgba(30,58,138,0.16), transparent 50%), #F8FAFC;"
+  >
+    <div class="w-full max-w-[420px] bg-white/95 backdrop-blur-md rounded-[32px] p-8 sm:p-10 shadow-2xl shadow-blue-950/10 border border-blue-100/80 text-center relative overflow-hidden">
+      <!-- نوار تزئینی بالا -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-navy-800 via-blue-500 to-orange-500"></div>
+
+      <!-- نشان مینیمال عدد ۲ -->
+      <div class="relative mx-auto w-24 h-24 mb-6 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-100 to-orange-100 animate-pulse"></div>
+        <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-navy-800 to-navy-700 flex items-center justify-center shadow-lg shadow-blue-900/25 border-2 border-white">
+          <span class="text-4xl font-extrabold text-white leading-none pt-1">۲</span>
+        </div>
+        <!-- جرقه نارنجی کوچک -->
+        <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-orange-500 text-white text-xs flex items-center justify-center shadow-md">✨</span>
+      </div>
+
+      <p class="text-xs font-semibold tracking-wide text-orange-600 bg-orange-50 inline-block px-3.5 py-1 rounded-full border border-orange-200/70 mb-4">
+        دعوت‌نامه اختصاصی
+      </p>
+
+      <h1 class="text-2xl sm:text-[26px] font-extrabold text-navy-800 leading-snug mb-3">
+        دعوت به جشن دو سالگی ویدیاهاب
+      </h1>
+
+      <p class="text-sm text-slate-500 leading-relaxed mb-8">
+        یک دورهمی گرم و صمیمی در انتظار شماست؛ برای دیدن جزئیات و شنیدن موزیک تولد، کارت را باز کنید.
+      </p>
+
+      <button
+        id="open-card-btn"
+        type="button"
+        class="btn-shimmer relative overflow-hidden w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-orange-500 to-amber-500 hover:from-orange-600 hover:to-orange-500 text-white font-bold text-base shadow-lg shadow-orange-500/30 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+      >
+        باز کردن دعوت‌نامه 🎂
+      </button>
+
+      <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-blue-600/60"></span>
+        <span>همراه با موزیک تولد</span>
+        <span class="w-2 h-2 rounded-full bg-orange-500/60"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       بخش ۲: کارت دعوت اصلی
+       ========================================================= -->
+  <main id="main-wrapper" class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10 sm:py-14 opacity-0 pointer-events-none transition-opacity duration-500">
+    <article
+      id="invitation-card"
+      class="w-full max-w-[460px] bg-white rounded-[32px] shadow-2xl shadow-blue-950/10 border border-blue-100/80 overflow-hidden relative"
+    >
+      <!-- نوار رنگی بالای کارت -->
+      <div class="h-2 w-full bg-gradient-to-l from-navy-800 via-blue-600 to-orange-500"></div>
+
+      <!-- هدر تعاملی همراه با شمع عدد ۲ -->
+      <header class="relative pt-8 pb-5 px-6 text-center bg-gradient-to-b from-navy-50/80 via-white to-white">
+        <!-- نقاط تزئینی بسیار ظریف -->
+        <div class="absolute top-5 right-7 w-2 h-2 rounded-full bg-orange-400/60"></div>
+        <div class="absolute top-12 right-12 w-1.5 h-1.5 rounded-full bg-blue-500/50"></div>
+        <div class="absolute top-7 left-9 w-2 h-2 rounded-sm rotate-45 bg-blue-600/40"></div>
+        <div class="absolute top-16 left-7 w-1.5 h-1.5 rounded-full bg-orange-500/50"></div>
+
+        <!-- دکمه تعاملی شمع تولد عدد ۲ -->
+        <div class="flex flex-col items-center">
+          <button
+            id="candle-btn"
+            type="button"
+            aria-label="فوت کردن شمع تولد"
+            class="group relative flex flex-col items-center focus:outline-none cursor-pointer p-2 rounded-2xl transition-transform active:scale-95"
+          >
+            <!-- SVG مینیمال کیک کوچک و شمع عدد ۲ -->
+            <svg width="110" height="122" viewBox="0 0 110 122" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-sm">
+              <!-- هاله نور شعله -->
+              <circle class="candle-glow" cx="55" cy="24" r="18" fill="url(#flameGlow)" />
+
+              <!-- دود پس از فوت کردن -->
+              <g id="smoke-group">
+                <circle class="smoke-puff smoke-puff-1" cx="54" cy="28" r="4" fill="#94A3B8" />
+                <circle class="smoke-puff smoke-puff-2" cx="58" cy="22" r="5.5" fill="#CBD5E1" />
+              </g>
+
+              <!-- شعله شمع -->
+              <g class="candle-flame">
+                <path d="M55 7C55 7 64 17.5 64 24.5C64 29.47 59.97 33.5 55 33.5C50.03 33.5 46 29.47 46 24.5C46 17.5 55 7 55 7Z" fill="url(#flameOuter)" />
+                <path d="M55 15C55 15 59.5 21 59.5 25C59.5 27.76 57.49 30 55 30C52.51 30 50.5 27.76 50.5 25C50.5 21 55 15 55 15Z" fill="#FEF08A" />
+              </g>
+
+              <!-- فتیله شمع -->
+              <rect x="53.8" y="32" width="2.4" height="6" rx="1.2" fill="#475569" />
+
+              <!-- بدنه شمع (با نشان عدد ۲) -->
+              <rect x="44" y="38" width="22" height="44" rx="8" fill="url(#candleBody)" />
+              <!-- نوارهای ظریف روی شمع -->
+              <path d="M44 48L66 42V47L44 53V48Z" fill="white" fill-opacity="0.22" />
+              <path d="M44 62L66 56V61L44 67V62Z" fill="white" fill-opacity="0.22" />
+              <!-- عدد ۲ روی شمع -->
+              <text x="55" y="67" text-anchor="middle" fill="#FFFFFF" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800">۲</text>
+
+              <!-- لایه خامه بالای کیک -->
+              <path d="M22 86C22 81.58 25.58 78 30 78H80C84.42 78 88 81.58 88 86V91C88 94.31 85.31 97 82 97C78.69 97 76 94.31 76 91C76 94.31 73.31 97 70 97C66.69 97 64 94.31 64 91C64 94.31 61.31 97 58 97C54.69 97 52 94.31 52 91C52 94.31 49.31 97 46 97C42.69 97 40 94.31 40 91C40 94.31 37.31 97 34 97C30.69 97 28 94.31 28 91C28 94.31 25.31 97 22 97V86Z" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" />
+
+              <!-- بدنه کیک -->
+              <path d="M24 91H86V106C86 110.42 82.42 114 78 114H32C27.58 114 24 110.42 24 106V91Z" fill="url(#cakeBase)" />
+              <!-- پایه کیک -->
+              <rect x="16" y="114" width="78" height="5" rx="2.5" fill="#CBD5E1" />
+
+              <defs>
+                <radialGradient id="flameGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(55 24) rotate(90) scale(18)">
+                  <stop stop-color="#F97316" stop-opacity="0.45" />
+                  <stop offset="1" stop-color="#F97316" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="55" y1="7" x2="55" y2="33.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDBA74" />
+                  <stop offset="0.55" stop-color="#F97316" />
+                  <stop offset="1" stop-color="#EA580C" />
+                </linearGradient>
+                <linearGradient id="candleBody" x1="44" y1="38" x2="66" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1D4ED8" />
+                  <stop offset="1" stop-color="#1E3A8A" />
+                </linearGradient>
+                <linearGradient id="cakeBase" x1="24" y1="91" x2="86" y2="114" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F97316" />
+                  <stop offset="1" stop-color="#EA580C" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <span id="candle-hint" class="mt-1 text-[11px] font-medium text-orange-600 bg-orange-50/90 px-3 py-1 rounded-full border border-orange-200/70 transition-colors">
+              روی شمع بزنید تا فوتش کنید ✨
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- بدنه اصلی متن دعوت‌نامه -->
+      <div class="px-6 sm:px-8 pb-8 space-y-5">
+
+        <!-- سلام و خوشامدگویی شخصی‌سازی‌شده -->
+        <div class="text-center space-y-3">
+          <h2 id="guest-greeting" class="text-xl sm:text-2xl font-extrabold text-navy-800">
+            همراه عزیز، سلام 🎂
+          </h2>
+
+          <!-- بج تیتر خبر جذاب -->
+          <div class="inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-gradient-to-l from-navy-800 to-navy-700 text-white text-sm sm:text-[15px] font-bold shadow-md shadow-blue-900/15">
+            یک خبر جذاب : ویدیاهاب دو ساله شد!
+          </div>
+        </div>
+
+        <!-- پاراگراف‌های متن اصلی -->
+        <div class="space-y-4 text-[15px] leading-8 text-slate-600 text-justify sm:text-right">
+          <p>
+            و راستش را بخواهید، تولدِ بدون شما تولد حساب نمیشه. این دو سال را با دانش، وقت و دل شما ساخته‌ایم و دلمان می خواد شمعش رو هم کنار خودتون فوت کنیم.
+          </p>
+          <p>
+            یک عصر گرم و صمیمی در دفتر PMPiran داریم: چای و گپ و خاطره، مرور راهی که با هم اومدیم، کیک تولد، پذیرایی، عکس یادگاری، و یک سورپرایز کوچک که امیدواریم لبخند به لبتون بیاره 🎁
+          </p>
+        </div>
+
+        <!-- باکس جزئیات رویداد -->
+        <div class="rounded-2xl bg-navy-50/80 border border-blue-100 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center gap-3 bg-white/90 rounded-xl px-3.5 py-2.5 border border-blue-100/70 shadow-sm">
+            <span class="text-lg shrink-0" aria-hidden="true">📅</span>
+            <div class="flex items-center justify-between w-full text-sm">
+              <span class="text-slate-500 font-medium">تاریخ:</span>
+              <span class="font-bold text-navy-800" dir="ltr">1405/10/05</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/90 rounded-xl px-3.5 py-2.5 border border-blue-100/70 shadow-sm">
+            <span class="text-lg shrink-0" aria-hidden="true">🕓</span>
+            <div class="flex items-center justify-between w-full text-sm">
+              <span class="text-slate-500 font-medium">ساعت:</span>
+              <span class="font-bold text-navy-800">16 الی 18</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/90 rounded-xl px-3.5 py-2.5 border border-blue-100/70 shadow-sm">
+            <span class="text-lg shrink-0" aria-hidden="true">📍</span>
+            <div class="flex items-center justify-between w-full text-sm">
+              <span class="text-slate-500 font-medium">مکان:</span>
+              <span class="font-bold text-navy-800">شرکت PMPiran</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- اطلاعیه اعلام حضور (RSVP) -->
+        <div class="rounded-2xl bg-brandOrange-50 border border-orange-200/80 px-4 py-3.5 text-center">
+          <p class="text-sm font-semibold text-orange-700 leading-relaxed">
+            لطفاً تا یک دی ماه حضورتون رو بهمون اطلاع بدید.
+          </p>
+        </div>
+
+        <!-- امضای پایانی -->
+        <footer class="pt-3 border-t border-slate-100 text-center space-y-1.5">
+          <p class="text-sm font-medium text-slate-600">
+            دلمون برای دورهمی با شما تنگ شده 🤍
+          </p>
+          <p class="text-base font-extrabold text-navy-800">
+            تیم ویدیاهاب
+          </p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    /**
+     * =========================================================
+     * ۱. شخصی‌سازی نام مهمان از طریق پارامتر URL (?name=...)
+     * =========================================================
+     */
+    (function initGuestName() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawName = params.get('name');
+        const greetingEl = document.getElementById('guest-greeting');
+
+        if (rawName && rawName.trim().length > 0) {
+          const cleanName = rawName.trim().slice(0, 40);
+          greetingEl.textContent = `${cleanName} عزیز، سلام 🎂`;
+        } else {
+          greetingEl.textContent = 'همراه عزیز، سلام 🎂';
+        }
+      } catch (err) {
+        console.error('Guest name parsing error:', err);
+      }
+    })();
+
+    /**
+     * =========================================================
+     * ۲. سینتی‌سایزر موزیک تولد با Web Audio API (صدای گرم پیانو الکتریک/جعبه موسیقی)
+     * =========================================================
+     */
+    class BirthdayMusicPlayer {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.loopTimer = null;
+        this.scheduledNodes = [];
+
+        // فرکانس نت‌ها در گام فا ماژور (بسیار گرم و دلنشین)
+        const N = {
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+          G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+          // نت‌های باس برای آکوردهای ملایم
+          F3: 174.61, A3: 220.00, Bb3: 233.08, C3: 130.81, E3: 164.81, G3: 196.00
+        };
+
+        // ملودی کامل Happy Birthday با ریتم طبیعی
+        // فرمت: [فرکانس ملودی, مدت زمان (بر حسب ضرب), آکورد همراه (اختیاری)]
+        this.melody = [
+          // Happy birthday to you
+          [N.C4, 0.75, null],
+          [N.C4, 0.25, null],
+          [N.D4, 1.0, [N.F3, N.A3]],
+          [N.C4, 1.0, null],
+          [N.F4, 1.0, [N.F3, N.A3]],
+          [N.E4, 2.0, [N.C3, N.G3, N.Bb3]],
+
+          // Happy birthday to you
+          [N.C4, 0.75, null],
+          [N.C4, 0.25, null],
+          [N.D4, 1.0, [N.C3, N.G3]],
+          [N.C4, 1.0, null],
+          [N.G4, 1.0, [N.C3, N.G3, N.Bb3]],
+          [N.F4, 2.0, [N.F3, N.A3, N.C4]],
+
+          // Happy birthday dear Vidyahaab
+          [N.C4, 0.75, null],
+          [N.C4, 0.25, null],
+          [N.C5, 1.0, [N.F3, N.A3]],
+          [N.A4, 1.0, null],
+          [N.F4, 1.0, [N.Bb3, N.D4]],
+          [N.E4, 1.0, null],
+          [N.D4, 1.5, [N.Bb3, N.F3]],
+
+          // Happy birthday to you
+          [N.Bb4, 0.75, null],
+          [N.Bb4, 0.25, null],
+          [N.A4, 1.0, [N.F3, N.C4]],
+          [N.F4, 1.0, null],
+          [N.G4, 1.0, [N.C3, N.G3, N.Bb3]],
+          [N.F4, 2.5, [N.F3, N.A3, N.C4]]
+        ];
+
+        this.beatDuration = 0.46; // تمپوی آرام و صمیمی
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      // نواختن یک نت با صدای نرم و گرم (ترکیب سینوسی و مثلثی + فیلتر)
+      playTone(freq, startTime, duration, volume = 0.14, isChord = false) {
+        if (!this.ctx) return;
+
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, startTime);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(isChord ? freq : freq * 2, startTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(isChord ? 900 : 1800, startTime);
+
+        const osc2Gain = this.ctx.createGain();
+        osc2Gain.gain.setValueAtTime(isChord ? 0.15 : 0.18, startTime);
+
+        // پوش صدا (ADSR) بسیار نرم
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 1.15);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration * 1.2);
+        osc2.stop(startTime + duration * 1.2);
+
+        this.scheduledNodes.push(osc1, osc2, gain);
+      }
+
+      scheduleMelody() {
+        if (!this.isPlaying) return;
+
+        this.initContext();
+        let currentTime = this.ctx.currentTime + 0.08;
+
+        for (const [freq, beats, chord] of this.melody) {
+          const dur = beats * this.beatDuration;
+          this.playTone(freq, currentTime, dur, 0.13, false);
+
+          if (chord) {
+            chord.forEach((cFreq) => {
+              this.playTone(cFreq, currentTime, dur * 1.35, 0.045, true);
+            });
+          }
+          currentTime += dur;
+        }
+
+        const totalMs = (currentTime - this.ctx.currentTime + 1.1) * 1000;
+        this.loopTimer = setTimeout(() => {
+          if (this.isPlaying) {
+            this.scheduleMelody();
+          }
+        }, totalMs);
+      }
+
+      start() {
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.scheduleMelody();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.loopTimer) {
+          clearTimeout(this.loopTimer);
+          this.loopTimer = null;
+        }
+        this.scheduledNodes.forEach((node) => {
+          try {
+            if (typeof node.stop === 'function') node.stop();
+            if (typeof node.disconnect === 'function') node.disconnect();
+          } catch (_) {}
+        });
+        this.scheduledNodes = [];
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+        return this.isPlaying;
+      }
+    }
+
+    const musicPlayer = new BirthdayMusicPlayer();
+
+    /**
+     * =========================================================
+     * ۳. انیمیشن کاغذرنگی (Confetti) با HTML5 Canvas
+     * =========================================================
+     */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function fireConfetti(originYRatio = 0.45, count = 90) {
+      const colors = ['#1E3A8A', '#1D4ED8', '#60A5FA', '#F97316', '#EA580C', '#FDBA74', '#FACC15'];
+      const originX = confettiCanvas.width / 2;
+      const originY = confettiCanvas.height * originYRatio;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.random() * Math.PI * 2);
+        const speed = 3 + Math.random() * 8;
+        confettiParticles.push({
+          x: originX + (Math.random() - 0.5) * 60,
+          y: originY + (Math.random() - 0.5) * 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.5,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.008
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16; // جاذبه ملایم
+        p.vx *= 0.985;
+        p.rotation += p.rotationSpeed;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /**
+     * =========================================================
+     * ۴. مدیریت تعاملات صفحه (کاور ورود، دکمه موزیک، فوت کردن شمع)
+     * =========================================================
+     */
+    const entryCover = document.getElementById('entry-cover');
+    const openCardBtn = document.getElementById('open-card-btn');
+    const mainWrapper = document.getElementById('main-wrapper');
+    const invitationCard = document.getElementById('invitation-card');
+
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const eqBars = document.getElementById('eq-bars');
+    const musicLabel = document.getElementById('music-label');
+
+    const candleBtn = document.getElementById('candle-btn');
+    const candleHint = document.getElementById('candle-hint');
+    const smokeGroup = document.getElementById('smoke-group');
+    const wishToast = document.getElementById('wish-toast');
+
+    let isCandleLit = true;
+    let toastTimeout = null;
+
+    function updateMusicUI(playing) {
+      if (playing) {
+        eqBars.classList.add('is-playing');
+        musicLabel.textContent = 'موزیک روشن';
+      } else {
+        eqBars.classList.remove('is-playing');
+        musicLabel.textContent = 'موزیک خاموش';
+      }
+    }
+
+    // باز کردن دعوت‌نامه
+    openCardBtn.addEventListener('click', () => {
+      // شروع پخش موزیک تولد
+      musicPlayer.start();
+      updateMusicUI(true);
+
+      // نمایش دکمه کنترل موزیک
+      musicToggleBtn.classList.remove('hidden');
+      musicToggleBtn.classList.add('flex');
+
+      // محو کردن کاور ورودی
+      entryCover.style.opacity = '0';
+      entryCover.style.transform = 'scale(1.04)';
+      entryCover.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        entryCover.style.display = 'none';
+      }, 650);
+
+      // نمایش کارت دعوت
+      mainWrapper.classList.remove('opacity-0', 'pointer-events-none');
+      invitationCard.classList.add('card-reveal');
+
+      // اجرای کاغذرنگی شاد
+      fireConfetti(0.4, 100);
+    });
+
+    // قطع و وصل کردن موزیک
+    musicToggleBtn.addEventListener('click', () => {
+      const playing = musicPlayer.toggle();
+      updateMusicUI(playing);
+    });
+
+    // نمایش پیام توست
+    function showToast(message) {
+      wishToast.textContent = message;
+      wishToast.classList.add('toast-visible');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        wishToast.classList.remove('toast-visible');
+      }, 3200);
+    }
+
+    // تعامل فوت کردن و روشن کردن مجدد شمع
+    candleBtn.addEventListener('click', () => {
+      if (isCandleLit) {
+        // فوت کردن شمع
+        isCandleLit = false;
+        candleBtn.classList.add('flame-out');
+
+        // اجرای انیمیشن دود
+        smokeGroup.classList.remove('smoke-active');
+        void smokeGroup.offsetWidth; // ریست انیمیشن
+        smokeGroup.classList.add('smoke-active');
+
+        candleHint.textContent = 'دوباره بزنید تا روشن شه 🔥';
+        showToast('آرزوهاتون برآورده شه! 🧡💙');
+        fireConfetti(0.28, 85);
+      } else {
+        // روشن کردن مجدد شمع
+        isCandleLit = true;
+        candleBtn.classList.remove('flame-out');
+        smokeGroup.classList.remove('smoke-active');
+        candleHint.textContent = 'روی شمع بزنید تا فوتش کنید ✨';
+      }
+    });
+  </script>
+</body>
+</html>
